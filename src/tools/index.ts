@@ -41,6 +41,8 @@ const customTools = [
   ...memoryTools,
 ];
 
+export const tools = customTools;
+
 export function createAgentMcpServer() {
   return createSdkMcpServer({
     name: 'dorabot-tools',
