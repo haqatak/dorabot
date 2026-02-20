@@ -16,6 +16,7 @@
     "dev:stable": "npm run dev",
     "start": "node dist/index.js -g",
     "typecheck": "tsc --noEmit",
+    "test:workspace-build": "tsx scripts/test-workspace-build.ts",
     "test:event-log": "tsx scripts/test-event-log.ts",
     "test:reconnect-replay": "tsx scripts/test-reconnect-replay.ts",
     "test:question-lifecycle": "tsx scripts/test-question-lifecycle.ts",
