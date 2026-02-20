@@ -114,11 +114,31 @@ Pulse check-ins at any interval, cron tasks, iCal RRULE scheduling. The agent wa
 <td width="50%">
 
 ### 🔌 Multi-Provider
-Use the model you're already paying for. Claude (API key or Pro/Max subscription), OpenAI Codex (API key or ChatGPT Plus/Pro OAuth), or MiniMax. Switch from Settings or via RPC.
+Use the model you're already paying for. Claude (API key or Pro/Max subscription), OpenAI Codex (API key or ChatGPT Plus/Pro OAuth), or MiniMax.
+Or run offline with **Ollama** (Llama 3, Mistral, etc). Switch from Settings or via RPC.
 
 </td>
 </tr>
 </table>
+
+## Ollama Setup (Offline)
+
+1. [Download and install Ollama](https://ollama.com).
+2. Pull a model that supports tool calling (recommended: `llama3.1` or `mistral`):
+   ```bash
+   ollama pull llama3.1
+   ```
+3. Configure dorabot to use Ollama in `~/.dorabot/dorabot.config.json` (or via settings):
+   ```json
+   {
+     "provider": {
+       "name": "ollama",
+       "ollama": {
+         "model": "llama3.1"
+       }
+     }
+   }
+   ```
 
 ## Personalization
 
@@ -146,7 +166,8 @@ All workspace files live in `~/.dorabot/workspace/`. Edit them directly or let t
 <details>
 <summary><strong>Do I need an API key?</strong></summary>
 
-You need either a Claude API key, a Claude Pro/Max subscription (via the Claude Agent SDK), an OpenAI API key, or a MiniMax API key. dorabot doesn't include its own model; it wraps yours.
+You need either a Claude API key, a Claude Pro/Max subscription (via the Claude Agent SDK), an OpenAI API key, or a MiniMax API key.
+For offline use, you can use **Ollama** (no API key required). dorabot doesn't include its own model; it wraps yours.
 </details>
 
 <details>
