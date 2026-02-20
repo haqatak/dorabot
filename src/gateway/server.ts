@@ -4654,7 +4654,7 @@ export async function startGateway(opts: GatewayOptions): Promise<Gateway> {
             return { id, error: `path not allowed: ${resolved}` };
           }
           try {
-            writeFileSync(resolved, content, 'utf-8');
+            await writeFile(resolved, content, 'utf-8');
             return { id, result: { path: resolved } };
           } catch (err) {
             return { id, error: err instanceof Error ? err.message : String(err) };
